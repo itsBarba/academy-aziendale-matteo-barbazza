@@ -150,6 +150,7 @@ Si lavora a fasi. A fine fase ci si ferma per la revisione, poi si spuntano le c
 - [x] aggiornamento di `CLAUDE.md`
 
 **Fase 12 (facoltativa) – Deploy**
+- [x] `api/scripts/migrate.js` (migrazioni in `api/migrations/`, tabella `migrazioni`, rilanciabile) e `api/scripts/seed.js` (solo su DB vuoto, `--forza` per ricaricare); `package.json` con `db:migrate`, `db:seed`, `--env-file-if-exists`, Node `>=22.9`
 - [ ] URL con nome e cognome
 
 ## Verifica (per ogni fase backend)

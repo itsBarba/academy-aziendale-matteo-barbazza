@@ -18,7 +18,7 @@ Rispondi sempre in **italiano**.
   - UI: **shadcn/ui** (base Radix, preset nova, `tsx: false`, `components.json`) su **Tailwind CSS v4**. Componenti in `src/components/ui/` (generati: si aggiungono con `npx shadcn@latest add <nome>`, non si scrivono a mano), `cn` dal pacchetto `cn` (`src/lib/utils.js`), icone `lucide-react`, font Geist. Alias `@` → `src` (`vite.config.js` e `jsconfig.json`).
   - Palette in `src/index.css` (`:root`, niente tema scuro): primary verde `#24633E`, secondary ocra `#D4A24C`, accent ocra chiaro `#F3E6C8`, sfondo `#F7F6F2`, card bianche, testo `#262626`, destructive `#B42318`. Niente CSS scritto a mano: classi Tailwind e variabili del tema (`bg-primary`, `text-muted-foreground`, ...).
 - **Test API**: `api/mock/mock.http` (estensione REST Client di VS Code).
-- Git, ramo `main`, da pubblicare su GitHub. `.gitignore` esclude `node_modules/`, `.env`, `dist/` e `progetto_simile/` (il progetto di riferimento non va nel repository). Commit solo quando l'utente lo chiede.
+- Git, ramo `main`, pubblicato (pubblico) su https://github.com/itsBarba/academy-aziendale-matteo-barbazza (remoto `origin`). `.gitignore` esclude `node_modules/`, `.env`, `dist/` e `progetto_simile/` (il progetto di riferimento non va nel repository). Commit solo quando l'utente lo chiede.
 
 ## Struttura
 
@@ -59,7 +59,8 @@ Backend a livelli, come nel progetto di riferimento: routes → controllers (leg
 - Fatta la parte 3: `pages/Dipendenti.jsx` (`/dipendenti`, ricerca nel browser, conteggi per stato, link a `/assegnazioni?dipendenteId=`). Fase 9 completa.
 - Fase 10 fatta: `pages/Statistiche.jsx` (`/statistiche`), filtri `da`/`a` (`<input type="month">`), categoria e dipendente nell'indirizzo; tabella con barra `Progress` (shadcn aggiunto) e riga del totale; in caso di errore svuota le righe. `formato.js` ha `formattaPercentuale`. `PaginaInArrivo` eliminata.
 - Fase 11 fatta: `README.md` in root; prova end-to-end delle API (116 controlli) e del frontend con Edge headless (`playwright-core` nella scratchpad, non nel progetto), tutto superato. Corretto: le azioni nelle tabelle di `Assegnazioni` e `MieiCorsi` uscivano dal riquadro, ora sono bottoni `size="icon-sm"` con `aria-label` e `title` (resta con il testo solo "Segna completato"). Con 7-8 colonne non usare bottoni con testo nelle righe.
-- Prossimo: Fase 12 (deploy, facoltativa). Prima della consegna `docker compose down -v && docker compose up -d` per togliere i dati di prova dell'utente (due `anna.gallo.<timestamp>`, corso "Divano di primo livello").
+- Fase 12 (deploy su Render) in corso: `api/scripts/migrate.js` applica i file di `api/migrations/` non ancora registrati nella tabella `migrazioni` (rilanciabile; `001_schema.sql` = `db/schema.sql` senza DROP, con `IF NOT EXISTS`). `api/scripts/seed.js` esegue `db/seed.sql` solo se `utenti` è vuota (`--forza` per ricaricare). Script `db:migrate`, `db:seed`, `--env-file-if-exists`, Node `>=22.9`. Start Command su Render: `npm run db:migrate && npm start`. Se cambi lo schema, aggiungi una nuova migrazione (`002_...sql`) e allinea `db/schema.sql`.
+- Prossimo: resto della Fase 12. Prima della consegna `docker compose down -v && docker compose up -d` per togliere i dati di prova dell'utente (due `anna.gallo.<timestamp>`, corso "Divano di primo livello").
 
 ## Seed (`db/seed.sql`)
 

@@ -3,3 +3,5 @@ node_modules/
 dist/
 .DS_Store
 progetto_simile/
+progetto_uguale_completo/
+.env.bak
